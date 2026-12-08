@@ -1,0 +1,6 @@
+# Artefacts générés par realtime_agent.ipynb (ne pas versionner)
+runs/
+weights/
+data/
+cloudflared
+yolo11n*.pt

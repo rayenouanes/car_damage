@@ -125,6 +125,22 @@ reste public pour les checks de supervision. Le frontend Streamlit envoie
 automatiquement `AL_API_KEY` au backend et affiche une page de connexion si
 `BACKOFFICE_PASSWORD` est configure.
 
+## Notebook temps reel : YOLO + PatchCore + agent orchestrateur
+
+`notebooks/realtime_agent.ipynb` (serveur GPU, Jupyter) : le smartphone filme depuis une page web,
+`best_2.pt` + ByteTrack detectent les dommages connus, PatchCore signale les anomalies hors classes
+YOLO, et un agent guide la camera (gauche/droite, rapprochez-vous…), entoure la zone suspecte puis
+demande « saleté ou reflet ? » (OUI/NON) sans couper la video.
+
+```bash
+git clone https://github.com/rayenouanes/car_damage && cd car_damage/notebooks
+# ouvrir realtime_agent.ipynb et executer les cellules dans l'ordre
+```
+
+La cellule 1 bis telecharge `best_2.pt` et `Data7.off/images` via Git LFS. La banque PatchCore est
+construite sur `Data7.off` en excluant les zones annotees. Artefacts generes dans `notebooks/runs/`
+et `notebooks/weights/` (ignores par Git).
+
 ## Deploiement AWS
 
 Le repo contient les fichiers de base pour AWS:
